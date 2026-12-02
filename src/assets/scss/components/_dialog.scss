@@ -152,6 +152,9 @@ $dialog-close-background-color: inherit !default;
 
     &__content {
         position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
 
         &--left {
             text-align: start;
@@ -224,6 +227,7 @@ $dialog-close-background-color: inherit !default;
         color: h.useVar("dialog-content-color");
         font-size: h.useVar("dialog-content-font-size");
         font-weight: h.useVar("dialog-content-font-weight");
+        flex-grow: 1;
     }
 
     &__footer {
