@@ -138,20 +138,13 @@ $dialog-close-background-color: inherit !default;
     &--fullscreen {
         width: 100%;
         height: 100%;
-
-        .o-dialog__wrapper {
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-
-            .o-dialog__body {
-                flex-grow: 1;
-            }
-        }
     }
 
     &__content {
         position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
 
         &--left {
             text-align: start;
@@ -224,6 +217,7 @@ $dialog-close-background-color: inherit !default;
         color: h.useVar("dialog-content-color");
         font-size: h.useVar("dialog-content-font-size");
         font-weight: h.useVar("dialog-content-font-weight");
+        flex-grow: 1;
     }
 
     &__footer {
