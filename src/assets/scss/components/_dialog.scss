@@ -5,6 +5,7 @@
 /* @docs */
 $dialog-spacer: calc(2 * h.useVar("control-spacer")) !default;
 $dialog-zindex: map.get(vars.$zindex, "fixed") !default;
+$dialog-width: 32rem;
 $dialog-box-shadow: h.useVar("overlay-box-shadow") !default;
 $dialog-background-color: h.useVar("control-background-color") !default;
 $dialog-border-width: h.useVar("control-border-width") !default;
@@ -47,6 +48,7 @@ $dialog-close-background-color: inherit !default;
 
 .o-dialog {
     @include h.defineVar("dialog-zindex", $dialog-zindex);
+    @include h.defineVar("dialog-width", $dialog-width);
     @include h.defineVar(
         "dialog-backdrop-background-color",
         $dialog-backdrop-background-color
@@ -115,7 +117,7 @@ $dialog-close-background-color: inherit !default;
     top: 0;
     left: 0;
     padding: 0;
-    width: 32rem;
+    width: h.useVar("dialog-width");
 
     // mode non dialog dialogs adjustements
     &:not(dialog:modal) {
