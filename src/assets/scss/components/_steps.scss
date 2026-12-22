@@ -276,12 +276,6 @@ $steps-content-padding: calc(2 * h.useVar("control-spacer")) !default;
         margin-bottom: h.useVar("tabs-content-padding");
     }
 
-    // content item
-    &__item {
-        flex-shrink: 0;
-        flex-basis: auto;
-    }
-
     &--vertical {
         display: flex;
         flex-direction: row;

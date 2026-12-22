@@ -1,5 +1,4 @@
 @use "../utils/helpers" as h;
-@use "../utils/variables" as vars;
 
 /* @docs */
 $tree-spacer: 0.5rem !default;
@@ -123,16 +122,6 @@ $tree-item-active-background-color: h.useVar("primary") !default;
 
         &--disabled {
             @include h.disabled(h.useVar("tree-disabled-opacity"));
-        }
-    }
-
-    // size variants
-    @each $name, $value in vars.$sizes {
-        &--#{$name} {
-            @include h.defineVar(
-                "tree-item-font-size",
-                h.useVar("size-#{$name}")
-            );
         }
     }
 }

@@ -376,20 +376,6 @@ $table-card-margin: 0 0 1rem 0;
         &--selected {
             background-color: h.useVar("table-tr-selected-background-color");
             color: h.useVar("table-tr-selected-color");
-
-            // color variants
-            @each $name, $pair in vars.$colors {
-                &-#{$name} {
-                    @include h.defineVar(
-                        "table-tr-selected-background-color",
-                        h.useVar($name)
-                    );
-                    @include h.defineVar(
-                        "table-tr-selected-color",
-                        h.useVar("#{$name}-invert")
-                    );
-                }
-            }
         }
     }
 
@@ -426,7 +412,6 @@ $table-card-margin: 0 0 1rem 0;
             width: h.useVar("table-th-checkbox-width");
         }
 
-        &-sorted,
         &--sorted {
             border-color: h.useVar("table-th-sorted-border-color");
             font-weight: h.useVar("table-th-sorted-font-weight");

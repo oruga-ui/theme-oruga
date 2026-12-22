@@ -139,8 +139,7 @@ $listbox-item-hover-color: h.useVar("font-color") !default;
             border-bottom-width: h.useVar("listbox-border-width");
         }
 
-        &--selected,
-        &--active {
+        &--selected {
             @include h.defineVar(
                 "listbox-item-color",
                 h.useVar("listbox-item-active-color")
