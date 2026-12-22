@@ -293,7 +293,7 @@ $table-card-margin: 0 0 1rem 0;
                         display: none;
                     }
 
-                    .o-table-th-checkbox {
+                    .o-table__th-checkbox {
                         display: block;
                         width: 100%;
                         text-align: right;
@@ -337,7 +337,7 @@ $table-card-margin: 0 0 1rem 0;
                 }
             }
 
-            tr:not(.o-table--detailed):not(.o-table--empty):not(
+            tr:not(.o-table__tr-detail):not(.o-table__tr-empty):not(
                     .o-table__footer
                 ) {
                 td {
@@ -478,7 +478,7 @@ $table-card-margin: 0 0 1rem 0;
             text-align: center;
         }
 
-        &-chevron {
+        &-detail {
             vertical-align: middle;
             width: h.useVar("table-td-detail-chevron-width");
             color: h.useVar("table-td-detail-chevron-color");
