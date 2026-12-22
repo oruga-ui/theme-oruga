@@ -54,6 +54,7 @@ $notification-notices-zindex: map.get(vars.$zindex, "tooltip") !default;
     display: inline-flex;
     position: relative;
     transform-origin: 50% 0;
+    width: 100%;
 
     padding: h.useVar("notification-padding");
     margin-bottom: h.useVar("notification-spacer");
