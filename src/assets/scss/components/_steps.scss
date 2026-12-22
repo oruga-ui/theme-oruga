@@ -263,7 +263,7 @@ $steps-content-padding: calc(2 * h.useVar("control-spacer")) !default;
         display: flex;
         flex-direction: column;
 
-        &-transitioning {
+        &--transitioning {
             overflow: hidden;
         }
 
