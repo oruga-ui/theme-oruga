@@ -224,20 +224,14 @@ $button-outlined-border-color: h.useVar("border-color-muted") !default;
     }
 
     &--inverted {
-        @include h.defineVar(
-            "button-background-color",
-            h.useVar("button-color")
-        );
-        @include h.defineVar("button-border-color", h.useVar("button-color"));
-        @include h.defineVar("button-color", h.useVar("button-border-color"));
-        @include h.defineVar(
-            "button-hover-background-color",
-            h.useVar("button-color")
-        );
-        @include h.defineVar(
-            "button-hover-color",
-            h.useVar("button-border-color")
-        );
+        // swap colors based on the default values to prevent circular variable
+        // references. The border matches the background, so it is not visible.
+        @include h.defineVar("button-background-color", $button-color);
+        @include h.defineVar("button-border-color", $button-color);
+        @include h.defineVar("button-color", $button-background-color);
+        @include h.defineVar("button-hover-background-color", $button-color);
+        @include h.defineVar("button-hover-border-color", $button-color);
+        @include h.defineVar("button-hover-color", $button-background-color);
     }
 
     &--loading {
