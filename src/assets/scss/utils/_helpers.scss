@@ -158,23 +158,51 @@
 }
 
 /// add focus effect
-@mixin focusable($selector: "&") {
-    &:not(&--disabled) {
-        &:hover,
-        &:focus,
-        &:focus-visible,
-        &:focus-within {
-            #{$selector} {
-                box-shadow: useVar("control-focus-box-shadow") useVar("focus");
-                outline: none;
-            }
+/// @param {String} $selector - element which gets the focus shadow
+/// @param {Boolean} $variants - emit `&--{color}` focus color modifiers
+/// @param {Boolean} $passive - emit `&--{color}-passive` focus color modifiers
+/// @param {Boolean} $disabled - skip the focus effect for `&--disabled`
+@mixin focusable(
+    $selector: "&",
+    $variants: true,
+    $passive: true,
+    $disabled: true
+) {
+    @if $disabled {
+        &:not(&--disabled) {
+            @include _focus-shadow($selector);
         }
+    } @else {
+        @include _focus-shadow($selector);
     }
 
     @each $name, $pair in vars.$colors {
-        &--#{$name},
-        &--#{$name}-passive {
-            @include defineVar("focus", useVar("#{$name}-focus"));
+        @if $variants and $passive {
+            &--#{$name},
+            &--#{$name}-passive {
+                @include defineVar("focus", useVar("#{$name}-focus"));
+            }
+        } @else if $variants {
+            &--#{$name} {
+                @include defineVar("focus", useVar("#{$name}-focus"));
+            }
+        } @else if $passive {
+            &--#{$name}-passive {
+                @include defineVar("focus", useVar("#{$name}-focus"));
+            }
+        }
+    }
+}
+
+/// focus shadow effect used by `focusable`
+@mixin _focus-shadow($selector) {
+    &:hover,
+    &:focus,
+    &:focus-visible,
+    &:focus-within {
+        #{$selector} {
+            box-shadow: useVar("control-focus-box-shadow") useVar("focus");
+            outline: none;
         }
     }
 }

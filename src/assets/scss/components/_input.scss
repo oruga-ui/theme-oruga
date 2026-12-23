@@ -64,7 +64,7 @@ $input-counter-padding: 0.25rem 0.5rem !default;
     @include h.defineVar("input-counter-padding", $input-counter-padding);
 
     // define focus shadow effect
-    @include h.focusable(".o-input__input");
+    @include h.focusable(".o-input__input", $passive: false);
 
     // add clickable cursor
     @include h.clickable;

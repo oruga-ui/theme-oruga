@@ -87,7 +87,11 @@ $breadcrumb-item-hover-background-color: h.useVar(
 
     &__item {
         // define focus shadow effect
-        @include h.focusable(".o-breadcrumb__item__link");
+        @include h.focusable(
+            ".o-breadcrumb__item__link",
+            $variants: false,
+            $passive: false
+        );
 
         // remove default appearance
         @include h.removeAppearance;

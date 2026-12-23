@@ -62,7 +62,7 @@ $select-arrow-size: 1em !default;
     @include h.defineVar("select-multiple-padding", $select-multiple-padding);
 
     // define focus shadow effect
-    @include h.focusable(".o-select__input");
+    @include h.focusable(".o-select__input", $passive: false);
 
     display: inline-block;
     position: relative;

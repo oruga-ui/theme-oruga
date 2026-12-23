@@ -65,7 +65,7 @@ $radio-checked-box-shadow-opacity: 0.8 !default;
     @include h.defineVar("radio-border-color", $radio-border-color);
 
     // define focus shadow effect
-    @include h.focusable(".o-radio__input");
+    @include h.focusable(".o-radio__input", $passive: false);
 
     // add clickable cursor
     @include h.clickable;
