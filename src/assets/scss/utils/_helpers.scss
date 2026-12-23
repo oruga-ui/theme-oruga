@@ -33,16 +33,16 @@
 @function str-replace($string, $search, $replace: "") {
     $index: string.index($string, $search);
 
-    @return if(
-        $index,
-        string.slice($string, 1, $index - 1) + $replace +
+    @if $index {
+        @return string.slice($string, 1, $index - 1) + $replace +
             str-replace(
                 string.slice($string, $index + string.length($search)),
                 $search,
                 $replace
-            ),
-        $string
-    );
+            );
+    }
+
+    @return $string;
 }
 
 /// Encodes an inline svg. Original source code: http://codepen.io/jakob-e/pen/doMoML
@@ -78,7 +78,12 @@
 // Custom divide function by @mdo from https://github.com/twbs/bootstrap/pull/34245
 // Replaces old slash division deprecated in Dart Sass
 @function divide($dividend, $divisor, $precision: 10) {
-    $sign: if($dividend > 0 and $divisor > 0, 1, -1);
+    $sign: -1;
+
+    @if $dividend > 0 and $divisor > 0 {
+        $sign: 1;
+    }
+
     $dividend: math.abs($dividend);
     $divisor: math.abs($divisor);
     $quotient: 0;

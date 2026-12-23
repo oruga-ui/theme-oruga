@@ -21,7 +21,7 @@ function generate(version: string): string {
 export default defineConfig(({ mode }) => {
     if (mode === "development") {
         return {
-            root: __dirname,
+            root: import.meta.dirname,
             plugins: [vue()],
             resolve: {
                 alias: {
@@ -52,11 +52,23 @@ export default defineConfig(({ mode }) => {
                 emptyOutDir: true,
                 copyPublicDir: false,
                 lib: {
-                    entry: resolve(__dirname, "src/build.ts"),
+                    entry: resolve(import.meta.dirname, "src/build.ts"),
                     name: "OrugaDefaultTheme",
                     fileName: "theme",
                     cssFileName: "theme",
                     formats: ["es"],
+                },
+                rolldownOptions: {
+                    // make sure to externalize deps that shouldn't be bundled
+                    // into your library
+                    external: ["vue", ...Object.keys(pkg.peerDependencies)],
+                    output: {
+                        // Provide global variables to use in the UMD build
+                        // for externalized deps
+                        globals: {
+                            vue: "Vue",
+                        },
+                    },
                 },
             },
         };

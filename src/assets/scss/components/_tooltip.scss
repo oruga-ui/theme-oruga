@@ -1,4 +1,3 @@
-@use "sass:list";
 @use "sass:map";
 @use "../utils/helpers" as h;
 @use "../utils/variables" as vars;
@@ -12,7 +11,6 @@ $tooltip-content-font-weight: h.useVar("font-weight") !default;
 $tooltip-content-line-height: h.useVar("line-height") !default;
 
 $tooltip-content-padding: 0.35em 0.75em !default;
-$tooltip-content-multiline-width: 300px !default;
 
 $tooltip-content-box-shadow: h.useVar("overlay-box-shadow") !default;
 $tooltip-content-background-color: h.useVar(
@@ -23,6 +21,91 @@ $tooltip-content-border-radius: h.useVar("border-radius") !default;
 $tooltip-arrow-margin: 2px !default;
 $tooltip-arrow-size: 5px !default;
 /* @docs */
+
+// Supported placements as (block side, inline side) of the content relative to the trigger.
+// The `position` prop maps to the `data-position` attribute, e.g. "top" or "top,left".
+// Combined placements come last so they override the single side rules.
+$_positions: (
+    (null, "left"),
+    (null, "right"),
+    ("top", null),
+    ("bottom", null),
+    ("top", "left"),
+    ("top", "right"),
+    ("bottom", "left"),
+    ("bottom", "right")
+);
+
+@function _position-selector($block, $inline) {
+    $selector: "";
+    @if $block {
+        $selector: $selector + '[data-position*="#{$block}"]';
+    }
+    @if $inline {
+        $selector: $selector + '[data-position*="#{$inline}"]';
+    }
+
+    @return $selector;
+}
+
+// Places the arrow on the content edge that faces the trigger.
+@mixin _arrow-placement($block, $inline) {
+    $size: h.useVar("tooltip-arrow-size");
+
+    @if $block {
+        // arrow on the bottom or top edge
+        @if $block == "top" {
+            top: 100%;
+            bottom: auto;
+            border-color: currentcolor transparent transparent;
+            border-width: $size $size 0;
+        } @else {
+            top: auto;
+            bottom: 100%;
+            border-color: transparent transparent currentcolor;
+            border-width: 0 $size $size;
+        }
+
+        // move the arrow to the corner next to the trigger
+        @if $inline == "left" {
+            right: $size;
+            left: auto;
+            transform: none;
+        } @else if $inline == "right" {
+            right: auto;
+            left: $size;
+            transform: none;
+        } @else {
+            right: auto;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    } @else {
+        // arrow on the right or left edge
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%);
+
+        @if $inline == "left" {
+            right: auto;
+            left: 100%;
+            border-color: transparent transparent transparent currentcolor;
+            border-width: $size 0 $size $size;
+        } @else {
+            right: 100%;
+            left: auto;
+            border-color: transparent currentcolor transparent transparent;
+            border-width: $size $size $size 0;
+        }
+    }
+}
+@mixin _arrow-positions {
+    @each $block, $inline in $_positions {
+        &#{_position-selector($block, $inline)} .o-tooltip__arrow {
+            @include _arrow-placement($block, $inline);
+        }
+    }
+}
 
 .o-tooltip {
     @include h.defineVar("tooltip-zindex", $tooltip-zindex);
@@ -56,176 +139,21 @@ $tooltip-arrow-size: 5px !default;
         $tooltip-content-border-radius
     );
     @include h.defineVar("tooltip-content-padding", $tooltip-content-padding);
-    @include h.defineVar(
-        "tooltip-content-multiline-width",
-        $tooltip-content-multiline-width
-    );
 
     position: relative;
     display: inline-flex;
 
-    &__arrow {
-        position: absolute;
-        content: "";
-        pointer-events: none;
-
-        z-index: h.useVar("tooltip-zindex");
-        color: h.useVar("tooltip-content-background-color");
-
-        // position variants
-        &--bottom {
-            top: auto;
-            right: auto;
-            bottom: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-
-            // arrow
-            border-bottom-style: solid;
-            border-right-style: solid;
-            border-right-color: transparent;
-            border-left-style: solid;
-            border-left-color: transparent;
-
-            border-bottom-width: h.useVar("tooltip-arrow-size");
-            border-right-width: h.useVar("tooltip-arrow-size");
-            border-left-width: h.useVar("tooltip-arrow-size");
-        }
-
-        &--top {
-            top: 100%;
-            right: auto;
-            bottom: auto;
-            left: 50%;
-            transform: translateX(-50%);
-
-            // arrow
-            border-top-style: solid;
-            border-right-style: solid;
-            border-right-color: transparent;
-            border-left-style: solid;
-            border-left-color: transparent;
-
-            border-top-width: h.useVar("tooltip-arrow-size");
-            border-right-width: h.useVar("tooltip-arrow-size");
-            border-left-width: h.useVar("tooltip-arrow-size");
-        }
-
-        &--left {
-            top: 50%;
-            right: auto;
-            bottom: auto;
-            left: 100%;
-            transform: translateY(-50%);
-
-            border-left-style: solid;
-            border-top-style: solid;
-            border-top-color: transparent;
-            border-bottom-style: solid;
-            border-bottom-color: transparent;
-
-            border-left-width: h.useVar("tooltip-arrow-size");
-            border-top-width: h.useVar("tooltip-arrow-size");
-            border-bottom-width: h.useVar("tooltip-arrow-size");
-        }
-
-        &--right {
-            top: 50%;
-            right: 100%;
-            bottom: auto;
-            left: auto;
-            transform: translateY(-50%);
-
-            border-right-style: solid;
-            border-top-style: solid;
-            border-top-color: transparent;
-            border-bottom-style: solid;
-            border-bottom-color: transparent;
-
-            border-right-width: h.useVar("tooltip-arrow-size");
-            border-top-width: h.useVar("tooltip-arrow-size");
-            border-bottom-width: h.useVar("tooltip-arrow-size");
-        }
-
-        &--top-right {
-            top: 100%;
-            right: auto;
-            bottom: auto;
-            left: 50%;
-            transform: translateX(-50%);
-
-            // arrow
-            border-top-style: solid;
-            border-right-style: solid;
-            border-right-color: transparent;
-            border-left-style: solid;
-            border-left-color: transparent;
-
-            border-top-width: h.useVar("tooltip-arrow-size");
-            border-right-width: calc(h.useVar("tooltip-arrow-size") * 2);
-            border-left-width: 0;
-        }
-
-        &--top-left {
-            top: 100%;
-            right: auto;
-            bottom: auto;
-            left: 50%;
-            transform: translateX(-50%);
-
-            // arrow
-            border-top-style: solid;
-            border-right-style: solid;
-            border-right-color: transparent;
-            border-left-style: solid;
-            border-left-color: transparent;
-
-            border-top-width: h.useVar("tooltip-arrow-size");
-            border-left-width: calc(h.useVar("tooltip-arrow-size") * 2);
-            border-right-width: 0;
-        }
-
-        &--bottom-left {
-            top: auto;
-            right: auto;
-            bottom: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-
-            // arrow
-            border-bottom-style: solid;
-            border-right-style: solid;
-            border-right-color: transparent;
-            border-left-style: solid;
-            border-left-color: transparent;
-
-            border-bottom-width: h.useVar("tooltip-arrow-size");
-            border-left-width: calc(h.useVar("tooltip-arrow-size") * 2);
-            border-right-width: 0;
-        }
-
-        &--bottom-right {
-            top: auto;
-            right: auto;
-            bottom: 100%;
-            left: 50%;
-            transform: translateX(-50%);
-
-            // arrow
-            border-bottom-style: solid;
-            border-right-style: solid;
-            border-right-color: transparent;
-            border-left-style: solid;
-            border-left-color: transparent;
-
-            border-bottom-width: h.useVar("tooltip-arrow-size");
-            border-right-width: calc(h.useVar("tooltip-arrow-size") * 2);
-            border-left-width: 0;
-        }
-    }
-
+    // The content is a native popover. Oruga places it next to the trigger
+    // with the CSS `position-area` property and sets a `data-position` attribute.
     &__content {
-        position: absolute;
+        // gap between trigger and content, on every side,
+        // so it is still correct when a position fallback flips the content
+        margin: calc(
+            h.useVar("tooltip-arrow-size") + h.useVar("tooltip-arrow-margin")
+        );
+        overflow: visible;
+        border: none;
+        // `maxWidth` sets `white-space: wrap` inline, which overrides this
         white-space: nowrap;
 
         z-index: h.useVar("tooltip-zindex");
@@ -239,6 +167,16 @@ $tooltip-arrow-size: 5px !default;
         box-shadow: h.useVar("tooltip-content-box-shadow");
         background-color: h.useVar("tooltip-content-background-color");
         border-radius: h.useVar("tooltip-content-border-radius");
+
+        // fade in when the popover opens
+        transition: opacity h.useVar("animation-speed-fast")
+            h.useVar("transition-timing");
+
+        @starting-style {
+            &:popover-open {
+                opacity: 0;
+            }
+        }
 
         // color variants
         @each $name, $pair in vars.$colors {
@@ -255,174 +193,16 @@ $tooltip-arrow-size: 5px !default;
         }
 
         // position variants
-        &--top {
-            top: auto;
-            right: auto;
-            bottom: calc(
-                (
-                        h.useVar("tooltip-arrow-size") +
-                            h.useVar("tooltip-arrow-margin")
-                    ) +
-                    100%
-            );
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        &--bottom {
-            top: calc(
-                (
-                        h.useVar("tooltip-arrow-size") +
-                            h.useVar("tooltip-arrow-margin")
-                    ) +
-                    100%
-            );
-            right: auto;
-            bottom: auto;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-
-        &--right {
-            top: 50%;
-            right: auto;
-            bottom: auto;
-            left: calc(
-                (
-                        h.useVar("tooltip-arrow-size") +
-                            h.useVar("tooltip-arrow-margin")
-                    ) +
-                    100%
-            );
-            transform: translateY(-50%);
-        }
-
-        &--left {
-            top: 50%;
-            right: calc(
-                (
-                        h.useVar("tooltip-arrow-size") +
-                            h.useVar("tooltip-arrow-margin")
-                    ) +
-                    100%
-            );
-            bottom: auto;
-            left: auto;
-            transform: translateY(-50%);
-        }
-
-        &--top-right {
-            left: auto;
-            top: auto;
-            bottom: calc(
-                (
-                        h.useVar("tooltip-arrow-size") +
-                            h.useVar("tooltip-arrow-margin")
-                    ) +
-                    100%
-            );
-            transform: translateX(50%);
-        }
-
-        &--top-left {
-            right: auto;
-            top: auto;
-            bottom: calc(
-                (
-                        h.useVar("tooltip-arrow-size") +
-                            h.useVar("tooltip-arrow-margin")
-                    ) +
-                    100%
-            );
-            transform: translateX(-50%);
-        }
-
-        &--bottom-right {
-            left: auto;
-            bottom: auto;
-            top: calc(
-                (
-                        h.useVar("tooltip-arrow-size") +
-                            h.useVar("tooltip-arrow-margin")
-                    ) +
-                    100%
-            );
-            transform: translateX(50%);
-        }
-
-        &--bottom-left {
-            left: auto;
-            bottom: auto;
-            top: calc(
-                (
-                        h.useVar("tooltip-arrow-size") +
-                            h.useVar("tooltip-arrow-margin")
-                    ) +
-                    100%
-            );
-            transform: translateX(-50%);
-        }
-
-        &--always {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        &--multiline {
-            text-align: center;
-            white-space: normal;
-            width: h.useVar("tooltip-content-multiline-width");
-        }
+        @include _arrow-positions;
     }
 
-    &__trigger {
-        width: 100%;
-    }
+    &__arrow {
+        position: absolute;
+        width: 0;
+        height: 0;
+        pointer-events: none;
 
-    &--teleport {
-        .o-tooltip__content {
-            // position variants
-            &--top,
-            &--top-left,
-            &--top-right {
-                margin-top: calc(
-                    -1 *
-                        (
-                            h.useVar("tooltip-arrow-size") +
-                                h.useVar("tooltip-arrow-margin")
-                        )
-                );
-            }
-
-            &--bottom,
-            &--bottom-left,
-            &--bottom-right {
-                margin-top: calc(
-                    (
-                        h.useVar("tooltip-arrow-size") +
-                            h.useVar("tooltip-arrow-margin")
-                    )
-                );
-            }
-
-            &--right {
-                margin-left: calc(
-                    (
-                        h.useVar("tooltip-arrow-size") +
-                            h.useVar("tooltip-arrow-margin")
-                    )
-                );
-            }
-
-            &--left {
-                margin-left: calc(
-                    -1 *
-                        (
-                            h.useVar("tooltip-arrow-size") +
-                                h.useVar("tooltip-arrow-margin")
-                        )
-                );
-            }
-        }
+        color: h.useVar("tooltip-content-background-color");
+        border: h.useVar("tooltip-arrow-size") solid transparent;
     }
 }

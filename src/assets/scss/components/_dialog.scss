@@ -12,6 +12,12 @@ $dialog-border-style: solid !default;
 $dialog-border-color: h.useVar("border-color-subtle") !default;
 $dialog-border-radius: h.useVar("border-radius") !default;
 
+$dialog-sizes: (
+    "small": 300px,
+    "medium": 500px,
+    "large": 800px,
+) !default;
+
 $dialog-backdrop-background-color: h.useVar(
     "overlay-background-color"
 ) !default;
@@ -58,6 +64,10 @@ $dialog-close-background-color: inherit !default;
     @include h.defineVar("dialog-border-style", $dialog-border-style);
     @include h.defineVar("dialog-border-color", $dialog-border-color);
     @include h.defineVar("dialog-border-radius", $dialog-border-radius);
+
+    @each $name, $value in $dialog-sizes {
+        @include h.defineVar("dialog-width-#{$name}", $value);
+    }
 
     @include h.defineVar("dialog-header-padding", $dialog-header-padding);
     @include h.defineVar(
@@ -135,23 +145,23 @@ $dialog-close-background-color: inherit !default;
         background-color: h.useVar("dialog-backdrop-background-color");
     }
 
+    // size variants (capped by the inline max-width)
+    @each $name, $value in $dialog-sizes {
+        &--#{$name} {
+            width: h.useVar("dialog-width-#{$name}");
+        }
+    }
+
     &--fullscreen {
         width: 100%;
         height: 100%;
-
-        .o-dialog__wrapper {
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-
-            .o-dialog__body {
-                flex-grow: 1;
-            }
-        }
     }
 
     &__content {
         position: relative;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
 
         &--left {
             text-align: start;
@@ -224,6 +234,7 @@ $dialog-close-background-color: inherit !default;
         color: h.useVar("dialog-content-color");
         font-size: h.useVar("dialog-content-font-size");
         font-weight: h.useVar("dialog-content-font-weight");
+        flex-grow: 1;
     }
 
     &__footer {

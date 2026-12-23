@@ -42,6 +42,8 @@ $table-th-padding: h.useVar("control-spacer")
 $table-th-sorted-border-color: h.useVar("border-color") !default;
 $table-th-sorted-font-weight: 700 !default;
 $table-th-sorted-hover-border-color: h.useVar("hover-border-color") !default;
+$table-th-sort-priority-font-size: 0.75em !default;
+$table-th-sort-priority-font-weight: 700 !default;
 
 $table-td-border-width: h.useVar("control-border-width") !default;
 $table-td-border-style: solid !default;
@@ -137,6 +139,14 @@ $table-card-margin: 0 0 1rem 0;
         @include h.defineVar(
             "table-th-sorted-hover-border-color",
             $table-th-sorted-hover-border-color
+        );
+        @include h.defineVar(
+            "table-th-sort-priority-font-size",
+            $table-th-sort-priority-font-size
+        );
+        @include h.defineVar(
+            "table-th-sort-priority-font-weight",
+            $table-th-sort-priority-font-weight
         );
 
         @include h.defineVar("table-td-border-width", $table-td-border-width);
@@ -297,7 +307,7 @@ $table-card-margin: 0 0 1rem 0;
                         display: none;
                     }
 
-                    .o-table-th-checkbox {
+                    .o-table__th-checkbox {
                         display: block;
                         width: 100%;
                         text-align: right;
@@ -341,7 +351,7 @@ $table-card-margin: 0 0 1rem 0;
                 }
             }
 
-            tr:not(.o-table--detailed):not(.o-table--empty):not(
+            tr:not(.o-table__tr-detail):not(.o-table__tr-empty):not(
                     .o-table__footer
                 ) {
                 td {
@@ -380,20 +390,6 @@ $table-card-margin: 0 0 1rem 0;
         &--selected {
             background-color: h.useVar("table-tr-selected-background-color");
             color: h.useVar("table-tr-selected-color");
-
-            // color variants
-            @each $name, $pair in vars.$colors {
-                &-#{$name} {
-                    @include h.defineVar(
-                        "table-tr-selected-background-color",
-                        h.useVar($name)
-                    );
-                    @include h.defineVar(
-                        "table-tr-selected-color",
-                        h.useVar("#{$name}-invert")
-                    );
-                }
-            }
         }
     }
 
@@ -424,13 +420,21 @@ $table-card-margin: 0 0 1rem 0;
         &__sort-icon {
             position: absolute;
             right: 0;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        // sort position when sorted by multiple columns
+        &__sort-priority {
+            font-size: h.useVar("table-th-sort-priority-font-size");
+            font-weight: h.useVar("table-th-sort-priority-font-weight");
+            line-height: 1;
         }
 
         &-checkbox {
             width: h.useVar("table-th-checkbox-width");
         }
 
-        &-sorted,
         &--sorted {
             border-color: h.useVar("table-th-sorted-border-color");
             font-weight: h.useVar("table-th-sorted-font-weight");
@@ -482,7 +486,7 @@ $table-card-margin: 0 0 1rem 0;
             text-align: center;
         }
 
-        &-chevron {
+        &-detail {
             vertical-align: middle;
             width: h.useVar("table-td-detail-chevron-width");
             color: h.useVar("table-td-detail-chevron-color");

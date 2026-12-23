@@ -8,7 +8,11 @@
 @use "./variables-dark" as vars-dark;
 @use "./helpers" as h;
 
-$host-selector: if(vars.$enable-host, ":root, :host", ":root");
+$host-selector: ":root";
+
+@if vars.$enable-host {
+    $host-selector: ":root, :host";
+}
 
 // Define light theme
 @mixin lightTheme {

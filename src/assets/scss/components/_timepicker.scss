@@ -28,9 +28,6 @@ $timepicker-select-padding: h.useVar("control-padding-vertical")
 $timepicker-overlay-background-color: h.useVar(
     "overlay-background-color"
 ) !default;
-$timepicker-select-placeholder-opacity: h.useVar(
-    "control-disabled-opacity"
-) !default;
 /* @docs */
 
 .o-timepicker {
@@ -81,10 +78,6 @@ $timepicker-select-placeholder-opacity: h.useVar(
         "timepicker-select-padding",
         $timepicker-select-padding
     );
-    @include h.defineVar(
-        "timepicker-select-placeholder-opacity",
-        $timepicker-select-placeholder-opacity
-    );
 
     // size variants
     @each $name, $value in vars.$sizes {
@@ -94,10 +87,6 @@ $timepicker-select-placeholder-opacity: h.useVar(
                 h.useVar("size-#{$name}")
             );
         }
-    }
-
-    &__dropdown {
-        width: 100%;
     }
 
     &__content {
@@ -163,10 +152,6 @@ $timepicker-select-placeholder-opacity: h.useVar(
         color: inherit;
 
         padding: h.useVar("timepicker-select-padding");
-    }
-
-    &__select-placeholder {
-        opacity: h.useVar("timepicker-select-placeholder-opacity");
     }
 
     &__footer {
