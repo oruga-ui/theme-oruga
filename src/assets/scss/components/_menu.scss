@@ -1,5 +1,4 @@
 @use "../utils/helpers" as h;
-@use "../utils/variables" as vars;
 
 /* @docs */
 $menu-spacer: 0.5rem !default;
@@ -126,13 +125,6 @@ $menu-item-active-background-color: h.useVar("primary") !default;
             &--disabled {
                 @include h.disabled(h.useVar("menu-disabled-opacity"));
             }
-        }
-    }
-
-    // size variants
-    @each $name, $value in vars.$sizes {
-        &--#{$name} {
-            @include h.defineVar("menu-font-size", h.useVar("size-#{$name}"));
         }
     }
 }
