@@ -7,7 +7,11 @@
 @use "./variables" as vars;
 @use "./helpers" as h;
 
-$host-selector: if(vars.$enable-host, ":root, :host", ":root");
+$host-selector: ":root";
+
+@if vars.$enable-host {
+    $host-selector: ":root, :host";
+}
 
 #{$host-selector} {
     // define color variables
