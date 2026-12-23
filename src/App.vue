@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import components from "@/components";
 import { RouterLink, RouterView } from "vue-router";
-import { colorScheme, colorSchemes } from "@/colorScheme";
+import ColorSchemeSwitch from "@/ColorSchemeSwitch.vue";
 </script>
 
 <template>
@@ -15,18 +15,7 @@ import { colorScheme, colorSchemes } from "@/colorScheme";
                 <b>Oruga Default Theme</b>
             </RouterLink>
 
-            <div class="color-scheme" role="group" aria-label="Color scheme">
-                <button
-                    v-for="scheme in colorSchemes"
-                    :key="scheme"
-                    type="button"
-                    class="color-scheme__option"
-                    :class="{ 'is-active': colorScheme === scheme }"
-                    :aria-pressed="colorScheme === scheme"
-                    @click="colorScheme = scheme">
-                    {{ scheme }}
-                </button>
-            </div>
+            <ColorSchemeSwitch />
 
             <hr />
 
@@ -106,41 +95,6 @@ import { colorScheme, colorSchemes } from "@/colorScheme";
             &.router-link-exact-active {
                 color: var(--vp-c-brand-1);
             }
-        }
-    }
-}
-
-.color-scheme {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 0.5rem;
-
-    &__option {
-        flex: 1;
-        padding: 0.25rem 0.5rem;
-        font: inherit;
-        font-size: 0.85rem;
-        text-transform: capitalize;
-        cursor: pointer;
-        color: var(--vp-c-text-1);
-        background: transparent;
-        border: 1px solid var(--vp-c-text-1);
-
-        &:first-child {
-            border-radius: 4px 0 0 4px;
-        }
-
-        &:last-child {
-            border-radius: 0 4px 4px 0;
-        }
-
-        &:not(:first-child) {
-            border-left-width: 0;
-        }
-
-        &.is-active {
-            color: var(--vp-c-bg, #fff);
-            background: var(--vp-c-text-1);
         }
     }
 }
