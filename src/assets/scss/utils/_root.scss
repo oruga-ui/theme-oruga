@@ -109,6 +109,22 @@ $host-selector: ":root";
         "hover-border-color-emphasis",
         vars.$hover-border-color-emphasis
     );
+
+    // define shadows and overlays
+    @include h.defineVar("control-shadow-color", vars.$control-shadow-color);
+    @include h.defineVar("control-box-shadow", vars.$control-box-shadow);
+    @include h.defineVar(
+        "control-box-shadow-inset",
+        vars.$control-box-shadow-inset
+    );
+    @include h.defineVar(
+        "overlay-background-color",
+        vars.$overlay-background-color
+    );
+    @include h.defineVar("overlay-box-shadow", vars.$overlay-box-shadow);
+
+    // tell the browser to render native controls in light mode
+    color-scheme: light;
 }
 
 // Define dark theme
@@ -233,6 +249,31 @@ $host-selector: ":root";
         "hover-border-color-emphasis",
         vars-dark.$hover-border-color-emphasis-dark
     );
+
+    // define dark shadows and overlays
+    @include h.defineVar(
+        "control-shadow-color",
+        vars-dark.$control-shadow-color-dark
+    );
+    @include h.defineVar(
+        "control-box-shadow",
+        vars-dark.$control-box-shadow-dark
+    );
+    @include h.defineVar(
+        "control-box-shadow-inset",
+        vars-dark.$control-box-shadow-inset-dark
+    );
+    @include h.defineVar(
+        "overlay-background-color",
+        vars-dark.$overlay-background-color-dark
+    );
+    @include h.defineVar(
+        "overlay-box-shadow",
+        vars-dark.$overlay-box-shadow-dark
+    );
+
+    // tell the browser to render native controls in dark mode
+    color-scheme: dark;
 }
 
 #{$host-selector} {
@@ -278,12 +319,6 @@ $host-selector: ":root";
         "control-padding-horizontal",
         vars.$control-padding-horizontal
     );
-    @include h.defineVar("control-shadow-color", vars.$control-shadow-color);
-    @include h.defineVar("control-box-shadow", vars.$control-box-shadow);
-    @include h.defineVar(
-        "control-box-shadow-inset",
-        vars.$control-box-shadow-inset
-    );
     @include h.defineVar(
         "control-focus-box-shadow",
         vars.$control-focus-box-shadow
@@ -293,12 +328,6 @@ $host-selector: ":root";
         "control-disabled-opacity",
         vars.$control-disabled-opacity
     );
-
-    @include h.defineVar(
-        "overlay-background-color",
-        vars.$overlay-background-color
-    );
-    @include h.defineVar("overlay-box-shadow", vars.$overlay-box-shadow);
 
     // define animation variables
     @include h.defineVar("animation-speed-slow", vars.$animation-speed-slow);

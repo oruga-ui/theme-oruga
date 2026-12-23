@@ -12,8 +12,8 @@ $datepicker-border-color: h.useVar("border-color-subtle") !default;
 $datepicker-content-padding: h.useVar("control-spacer")
     calc(2 * h.useVar("control-spacer")) !default;
 $datepicker-content-box-shadow:
-    0 0.5em 1em -0.125em rgba(10, 10, 10, 0.1),
-    0 0 0 1px rgba(10, 10, 10, 0.02) !default;
+    0 0.5em 1em -0.125em h.useVar("control-shadow-color"),
+    0 0 0 1px h.useVar("control-shadow-color") !default;
 $datepicker-content-background-color: h.useVar(
     "control-background-color"
 ) !default;
@@ -40,8 +40,8 @@ $datepicker-table-cell-padding: 0.5rem 0.75rem !default;
 $datepicker-table-cell-border-radius: h.useVar("border-radius") !default;
 
 $datepicker-table-cell-selectable-color: h.useVar("color-emphasis") !default;
-$datepicker-table-cell-unselectable-color: h.useVar("grey-light") !default;
-$datepicker-table-cell-nearby-color: h.useVar("grey-light") !default;
+$datepicker-table-cell-unselectable-color: h.useVar("color-muted") !default;
+$datepicker-table-cell-nearby-color: h.useVar("color-muted") !default;
 $datepicker-table-cell-today-border: 1px solid h.useVar("primary") !default;
 
 $datepicker-table-cell-selected-color: h.useVar("primary-invert") !default;

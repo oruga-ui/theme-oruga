@@ -45,7 +45,7 @@ $dialog-content-font-weight: h.useVar("font-weight") !default;
 
 $dialog-close-top: $dialog-spacer !default;
 $dialog-close-right: $dialog-spacer !default;
-$dialog-close-color: h.useVar("black") !default;
+$dialog-close-color: h.useVar("color") !default;
 $dialog-close-size: 2rem !default;
 $dialog-close-border-radius: h.useVar("border-radius-rounded") !default;
 $dialog-close-background-color: inherit !default;

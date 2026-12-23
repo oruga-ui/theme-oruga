@@ -2,20 +2,20 @@
 
 /* @docs */
 $popover-content-font-size: 0.85rem !default;
-$popover-content-color: h.useVar("black") !default;
+$popover-content-color: h.useVar("color") !default;
 $popover-content-font-weight: h.useVar("font-weight") !default;
 $popover-content-line-height: h.useVar("line-height") !default;
 
 $popover-content-margin: 0.25em !default;
 $popover-content-padding: 0.35em 0.75em !default;
 $popover-content-box-shadow: h.useVar("overlay-box-shadow") !default;
-$popover-content-background-color: h.useVar("grey-lightest") !default;
-$popover-content-border-color: h.useVar("grey-lighter") !default;
+$popover-content-background-color: h.useVar("background-color-subtle") !default;
+$popover-content-border-color: h.useVar("border-color-subtle") !default;
 $popover-content-border-radius: h.useVar("border-radius") !default;
 
 $popover-close-top: 0em !default;
 $popover-close-right: 0.5em !default;
-$popover-close-color: h.useVar("black") !default;
+$popover-close-color: h.useVar("color") !default;
 $popover-close-size: 2em !default;
 $popover-close-border-radius: h.useVar("border-radius-rounded") !default;
 $popover-close-background-color: inherit !default;
