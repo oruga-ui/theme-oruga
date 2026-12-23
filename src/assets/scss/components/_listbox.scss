@@ -58,7 +58,7 @@ $listbox-item-hover-color: h.useVar("font-color") !default;
     );
 
     // define focus shadow effect
-    @include h.focusable();
+    @include h.focusable($variants: false, $passive: false);
 
     display: block;
     position: relative;

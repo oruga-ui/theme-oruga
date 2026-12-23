@@ -132,7 +132,7 @@ $slider-tick-radius: h.useVar("border-radius") !default;
     padding: h.useVar("slider-padding");
 
     // define focus shadow effect
-    @include h.focusable(".o-slider__thumb");
+    @include h.focusable(".o-slider__thumb", $variants: false, $passive: false);
 
     // size variants
     @each $name, $value in vars.$sizes {

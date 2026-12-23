@@ -77,7 +77,7 @@ $checkbox-disabled-opacity: h.useVar("control-disabled-opacity") !default;
     );
 
     // define focus shadow effect
-    @include h.focusable(".o-checkbox__input");
+    @include h.focusable(".o-checkbox__input", $passive: false);
 
     // add clickable cursor
     @include h.clickable;

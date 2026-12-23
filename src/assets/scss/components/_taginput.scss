@@ -23,7 +23,7 @@ $taginput-item-spacer: h.useVar("control-spacer") !default;
     @extend .o-input;
 
     // define focus shadow effect
-    @include h.focusable(".o-taginput__container");
+    @include h.focusable(".o-taginput__container", $passive: false);
 
     // disable input focus
     &:hover,
