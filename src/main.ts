@@ -2,6 +2,7 @@ import { createApp } from "vue";
 
 import App from "./App.vue";
 import router from "./router";
+import { initColorScheme } from "./colorScheme";
 
 import { createOruga, OrugaComponentPlugins } from "@oruga-ui/oruga-next";
 import Examples from "@oruga-ui/examples";
@@ -11,6 +12,9 @@ import "@oruga-ui/examples/index.css";
 
 // add theme styles
 import "./assets/scss/theme-build.scss";
+
+// apply the stored color scheme (light / dark / auto)
+initColorScheme();
 
 const oruga = createOruga(
     {
