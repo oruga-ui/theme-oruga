@@ -5,11 +5,11 @@
 $skeleton-spacer: 0.5em !default;
 $skeleton-duration: 1.5s !default;
 $skeleton-font-size: h.useVar("font-size") !default;
-$skeleton-background-color: vars.$grey-lighter !default;
+$skeleton-background-color: h.useVar("background-color-muted") !default;
 $skeleton-background: linear-gradient(
     90deg,
     $skeleton-background-color 25%,
-    rgba($skeleton-background-color, 0.5) 50%,
+    color-mix(in srgb, #{$skeleton-background-color} 50%, transparent) 50%,
     $skeleton-background-color 75%
 ) !default;
 $skeleton-border-radius: h.useVar("border-radius") !default;

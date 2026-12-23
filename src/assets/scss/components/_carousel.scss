@@ -20,9 +20,10 @@ $carousel-autoplay-left: $carousel-arrow-icon-spacer !default;
 $carousel-autoplay-right: unset !default;
 $carousel-autoplay-bottom: unset !default;
 
-$carousel-indicators-background: rgba(
-    h.useVar("background-color"),
-    0.5
+$carousel-indicators-background: color-mix(
+    in srgb,
+    #{h.useVar("background-color")} 50%,
+    transparent
 ) !default;
 $carousel-indicators-padding: 0.5rem !default;
 

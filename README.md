@@ -68,6 +68,16 @@ In order to customize any SASS variables, you have to set them before the SCSS I
 // ...
 ```
 
+### Dark mode
+
+The theme follows the system setting (`prefers-color-scheme`) automatically. To force a color scheme, set the `data-theme` attribute (or the `theme-light` / `theme-dark` class) on any element, usually the `<html>` element:
+
+```html
+<html data-theme="dark"></html>
+```
+
+The dark colors can be customized with the variables in `utils/_variables-dark.scss`.
+
 ### Override default config
 
 In case you want to replace the default style of a component you can override or add new classes; more details about components customization on https://oruga-ui.com/documentation/configuration

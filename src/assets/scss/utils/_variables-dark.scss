@@ -78,3 +78,10 @@ $hover-border-color-inverse-dark: vars.$white;
 $hover-border-color-subtle-dark: vars.$grey-dark;
 $hover-border-color-muted-dark: vars.$grey-darker;
 $hover-border-color-emphasis-dark: vars.$grey-light;
+
+// Shadows and overlays
+$control-shadow-color-dark: hsla(0, 0%, 0%, 0.5) !default;
+$control-box-shadow-dark: 0 1px 2px 0 $control-shadow-color-dark !default;
+$control-box-shadow-inset-dark: inset $control-box-shadow-dark !default;
+$overlay-background-color-dark: hsla(0, 0%, 0%, 0.86) !default;
+$overlay-box-shadow-dark: 5px 0px 13px 3px $control-shadow-color-dark !default;
