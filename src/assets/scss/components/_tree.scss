@@ -20,6 +20,10 @@ $tree-item-hover-color: h.useVar("black") !default;
 $tree-item-hover-background-color: h.useVar("grey-lightest") !default;
 $tree-item-active-color: h.useVar("primary-invert") !default;
 $tree-item-active-background-color: h.useVar("primary") !default;
+
+$tree-item-dragging-opacity: 0.5 !default;
+$tree-item-drop-indicator-color: h.useVar("primary") !default;
+$tree-item-drop-indicator-width: 2px !default;
 /* @docs */
 
 .o-tree {
@@ -48,6 +52,18 @@ $tree-item-active-background-color: h.useVar("primary") !default;
         $tree-item-active-background-color
     );
     @include h.defineVar("tree-disabled-opacity", $tree-disabled-opacity);
+    @include h.defineVar(
+        "tree-item-dragging-opacity",
+        $tree-item-dragging-opacity
+    );
+    @include h.defineVar(
+        "tree-item-drop-indicator-color",
+        $tree-item-drop-indicator-color
+    );
+    @include h.defineVar(
+        "tree-item-drop-indicator-width",
+        $tree-item-drop-indicator-width
+    );
 
     &__list,
     &__item {
@@ -64,6 +80,10 @@ $tree-item-active-background-color: h.useVar("primary") !default;
         ); // plus half icon size
         margin-top: calc(h.useVar("tree-spacer") / 2);
         margin-bottom: calc(h.useVar("tree-spacer") / 2);
+    }
+
+    &--draggable .o-tree__item-label {
+        cursor: grab;
     }
 
     &__item {
@@ -122,6 +142,30 @@ $tree-item-active-background-color: h.useVar("primary") !default;
 
         &--disabled {
             @include h.disabled(h.useVar("tree-disabled-opacity"));
+        }
+
+        &--dragging > .o-tree__item-label {
+            opacity: h.useVar("tree-item-dragging-opacity");
+        }
+
+        // drop indicator, drawn as an inset shadow to avoid layout shifts
+        &--drop-target {
+            &[data-drop-position="before"] > .o-tree__item-label {
+                box-shadow: inset 0 h.useVar("tree-item-drop-indicator-width") 0
+                    0 h.useVar("tree-item-drop-indicator-color");
+            }
+
+            &[data-drop-position="after"] > .o-tree__item-label {
+                box-shadow: inset 0
+                    calc(-1 * h.useVar("tree-item-drop-indicator-width")) 0 0
+                    h.useVar("tree-item-drop-indicator-color");
+            }
+
+            &[data-drop-position="inside"] > .o-tree__item-label {
+                box-shadow: inset 0 0 0
+                    h.useVar("tree-item-drop-indicator-width")
+                    h.useVar("tree-item-drop-indicator-color");
+            }
         }
     }
 }
