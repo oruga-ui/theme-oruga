@@ -153,6 +153,10 @@ $steps-content-padding: calc(2 * h.useVar("control-spacer")) !default;
                 "steps-step-background-color",
                 h.useVar("steps-step-active-background-color")
             );
+
+            .o-steps__divider {
+                background-position: left bottom;
+            }
         }
 
         &--previous {
@@ -164,13 +168,6 @@ $steps-content-padding: calc(2 * h.useVar("control-spacer")) !default;
                 "steps-step-background-color",
                 h.useVar("steps-step-previous-background-color")
             );
-        }
-
-        &--previous,
-        &--active {
-            .o-steps__divider {
-                background-position: left bottom;
-            }
         }
 
         // color variants
@@ -202,8 +199,8 @@ $steps-content-padding: calc(2 * h.useVar("control-spacer")) !default;
         display: block;
         position: absolute;
         bottom: 0;
-        left: -50%;
-        width: 100%;
+        left: calc(-50% + h.useVar("steps-step-font-size"));
+        width: calc(100% - h.useVar("steps-step-font-size") * 2);
         top: h.useVar("steps-step-font-size");
         height: h.useVar("steps-step-divider-height");
 
@@ -276,10 +273,18 @@ $steps-content-padding: calc(2 * h.useVar("control-spacer")) !default;
         margin-bottom: h.useVar("tabs-content-padding");
     }
 
+    $step-font: h.useVar("steps-step-font-size");
+    $step-line-height: h.useVar("steps-step-line-height");
+    $label-padding: h.useVar("steps-step-label-padding");
+    $label-line-offset: calc($step-font * 0.6 * $step-line-height);
+    $label-padding-offset: calc($label-padding * 1.2);
+    $label-offset: calc($label-line-offset + $label-padding-offset);
+
     &--vertical {
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
+        --oruga-steps-vertical-label-offset: calc(0px - #{$label-offset});
 
         .o-steps {
             &__list {
@@ -294,12 +299,19 @@ $steps-content-padding: calc(2 * h.useVar("control-spacer")) !default;
                 justify-content: center;
 
                 padding: h.useVar("steps-vertical-padding");
+
+                &--right,
+                &--left {
+                    --oruga-steps-vertical-label-offset: 0px;
+                }
             }
 
             &__divider {
-                height: 100%;
+                height: calc(100% - h.useVar("steps-step-font-size") * 2);
                 width: h.useVar("steps-step-divider-height");
-                top: -50%;
+                top: calc(
+                    -50% + $step-font + var(--oruga-steps-vertical-label-offset)
+                );
                 left: calc(50% - h.useVar("steps-step-divider-height") * 0.5);
             }
 
@@ -320,6 +332,7 @@ $steps-content-padding: calc(2 * h.useVar("control-spacer")) !default;
 
     &--mobile {
         @extend .o-steps--vertical;
+        --oruga-steps-vertical-label-offset: 0px;
 
         .o-steps__step-label {
             display: none;
