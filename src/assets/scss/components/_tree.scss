@@ -100,6 +100,7 @@ $tree-item-drop-indicator-width: 2px !default;
 
             display: inline-flex;
             gap: h.useVar("tree-spacer");
+            align-items: center;
 
             padding: h.useVar("tree-item-padding-y")
                 h.useVar("tree-item-padding-x");
